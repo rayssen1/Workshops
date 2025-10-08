@@ -1,0 +1,21 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HighlightDirective } from './directives/highlight.directive';
+import { ContainsPipe } from './pipes/contains.pipe';
+
+
+
+@NgModule({
+  declarations: [
+    HighlightDirective,
+    ContainsPipe
+  ],
+  exports: [
+    HighlightDirective,
+    ContainsPipe
+  ],
+  imports: [
+    CommonModule
+  ]
+})
+export class SharedModule { }
