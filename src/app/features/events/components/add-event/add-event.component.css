@@ -1,0 +1,8 @@
+.container .btn-primary {
+  min-width: 120px;
+}
+
+/* Small spacing for the add event form */
+.container h3 {
+  margin-bottom: 1rem;
+}

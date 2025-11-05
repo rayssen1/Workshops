@@ -1,0 +1,69 @@
+<div class="container py-4">
+  <h3>Proposer un nouvel événement</h3>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input formControlName="titre" class="form-control" />
+      <div *ngIf="eventForm.get('titre')?.touched && eventForm.get('titre')?.errors" class="text-danger small">
+        <div *ngIf="eventForm.get('titre')?.errors?.['required']">Le titre est requis.</div>
+        <div *ngIf="eventForm.get('titre')?.errors?.['minlength']">Le titre doit contenir au moins 5 caractères.</div>
+        <div *ngIf="eventForm.get('titre')?.errors?.['pattern']">Le titre ne doit contenir que des lettres (A-Z).</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea formControlName="description" class="form-control" rows="4"></textarea>
+      <div *ngIf="eventForm.get('description')?.touched && eventForm.get('description')?.errors" class="text-danger small">
+        <div *ngIf="eventForm.get('description')?.errors?.['required']">La description est requise.</div>
+        <div *ngIf="eventForm.get('description')?.errors?.['minlength']">La description doit contenir au moins 30 caractères.</div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Date</label>
+        <input formControlName="date" type="date" class="form-control" />
+        <div *ngIf="eventForm.get('date')?.touched && eventForm.get('date')?.errors" class="text-danger small">
+          <div *ngIf="eventForm.get('date')?.errors?.['required']">La date est requise.</div>
+          <div *ngIf="eventForm.get('date')?.errors?.['futureDateInvalid']">{{ eventForm.get('date')?.errors?.['futureDateInvalid'] }}</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Lieu</label>
+        <input formControlName="lieu" class="form-control" />
+        <div *ngIf="eventForm.get('lieu')?.touched && eventForm.get('lieu')?.invalid" class="text-danger small">Le lieu est requis.</div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Prix</label>
+        <input formControlName="prix" type="text" class="form-control" />
+        <div *ngIf="eventForm.get('prix')?.touched && eventForm.get('prix')?.errors" class="text-danger small">
+          <div *ngIf="eventForm.get('prix')?.errors?.['required']">Le prix est requis.</div>
+          <div *ngIf="eventForm.get('prix')?.errors?.['pattern']">Le prix n'accepte que des chiffres et un point décimal (ex: 12.50).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-3">
+      <div class="col-md-6">
+        <label class="form-label">Image URL</label>
+        <input formControlName="imageUrl" class="form-control" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Nombre de places</label>
+        <input formControlName="nbPlaces" type="number" class="form-control" />
+        <div *ngIf="eventForm.get('nbPlaces')?.touched && eventForm.get('nbPlaces')?.errors" class="text-danger small">
+          <div *ngIf="eventForm.get('nbPlaces')?.errors?.['required']">Le nombre de places est requis.</div>
+          <div *ngIf="eventForm.get('nbPlaces')?.errors?.['pattern']">Le nombre de places doit être un entier.</div>
+          <div *ngIf="eventForm.get('nbPlaces')?.errors?.['max']">Le nombre de places doit être inférieur ou égal à 100.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+  <button type="submit" class="btn btn-primary" [disabled]="eventForm.invalid">Créer</button>
+      <a class="btn btn-link" [routerLink]="['/events']">Annuler</a>
+    </div>
+  </form>
+</div>

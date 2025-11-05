@@ -1,0 +1,42 @@
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0">Liste des événements</h2>
+        <button class="btn btn-primary propose-btn" (click)="proposeEvent()">Proposer un nouvel événement</button>
+    </div>
+
+    <!-- Recherche -->
+    <input type="text" class="form-control mb-4"
+        placeholder="Rechercher un événement"
+        [(ngModel)]="searchTerm">
+
+    <div class="row g-3" >
+    <div class="col-md-4" *ngFor="let event of Elist | contains:searchTerm">
+            <div class="card h-100 shadow-sm">
+                <img [src]="event.imageUrl" alt="Event Image"
+                     class="card-img-top img-fluid"
+                     style="height: 200px; object-fit: cover;">
+
+                <div class="card-body">
+                    <h5 class="card-title" appHighlight>{{ event.titre | uppercase }}</h5>
+                    <p class="text-muted">{{ event.lieu }}</p>
+                    <p>{{ event.description }}</p>
+                    <p class="fw-bold"> {{ event.prix | currency:'TND':'symbol':'1.3-3' }}</p>
+                    <p>{{ event.date | date:'mediumDate' }}</p>
+
+                                                        <div class="d-flex justify-content-between align-items-center">
+                                                            <div>
+                                                                <!-- Bouton Like -->
+                                                                <button class="btn btn-sm btn-primary me-2" (click)="incrementLike(event)" [disabled]="isExpired(event)">
+                                                                    👍 Like
+                                                                </button>
+                                                                <span class="ms-2">{{ event.nbLikes }} Likes</span>
+                                                            </div>
+
+                                                            <!-- Link to detail using route param -->
+                                                            <a [routerLink]="[event.id]" class="btn btn-sm btn-outline-secondary">Voir détails</a>
+                                                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

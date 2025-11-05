@@ -1,0 +1,14 @@
+/* Styles for the "Proposer un nouvel événement" button */
+.propose-btn {
+	/* Use Bootstrap primary color but ensure readable padding and border-radius */
+	background-color: #0d6efd;
+	color: #fff;
+	border-radius: 6px;
+	padding: 0.45rem 0.9rem;
+	font-weight: 600;
+}
+
+.propose-btn:hover {
+	background-color: #0b5ed7;
+	color: #fff;
+}

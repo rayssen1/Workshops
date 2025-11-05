@@ -10,8 +10,7 @@ import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { HomeComponent } from './layout/home/home.component';
 import { NotFoundComponent } from './layout/not-found/not-found.component';
-import { ListEventComponent } from './list-event/list-event.component';
-
+import { ListEventComponent } from './features/events/pages/list-event/list-event.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -19,7 +18,7 @@ import { ListEventComponent } from './list-event/list-event.component';
     FooterComponent,
     HomeComponent,
     NotFoundComponent,
-    ListEventComponent
+    ListEventComponent,
   ],
   imports: [
     BrowserModule,

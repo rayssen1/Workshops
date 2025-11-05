@@ -1,0 +1,19 @@
+<div class="container py-4">
+	<ng-container *ngIf="event; else notFound">
+		<div class="card mb-3">
+			<img [src]="event.imageUrl" class="card-img-top" alt="{{ event.titre }}" style="height:300px; object-fit:cover;">
+			<div class="card-body">
+				<h3 class="card-title">{{ event.titre }}</h3>
+				<p class="text-muted">{{ event.lieu }} — {{ event.date | date:'fullDate' }}</p>
+				<p>{{ event.description }}</p>
+				<p class="fw-bold">Prix: {{ event.prix | currency:'TND':'symbol' }}</p>
+				<p>Places disponibles: {{ event.nbPlaces }}</p>
+				<p>Likes: {{ event.nbLikes }}</p>
+			</div>
+		</div>
+	</ng-container>
+
+	<ng-template #notFound>
+		<div class="alert alert-warning">Événement introuvable.</div>
+	</ng-template>
+</div>
